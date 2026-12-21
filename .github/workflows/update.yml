@@ -3,7 +3,7 @@ name: Update rule lists
 on:
   schedule:
     # 每天 UTC 19:23 运行 = 北京时间次日凌晨 03:23
-    - cron: "23 19 * * *"
+    - cron: "0 20 * * *"
   workflow_dispatch: # 允许在 Actions 页面手动触发
   push:
     # 脚本或工作流变更时立即运行一次（首次部署靠这个触发）
