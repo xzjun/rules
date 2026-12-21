@@ -1,0 +1,176 @@
+# Loon 进阶配置 - RedMi_5G 软路由适配 + Seven1 分流完整版
+
+[General]
+ip-mode = v4-only
+ipv6-vif = off
+dns-server = 223.5.5.5,119.29.29.29
+doh-server = https://223.5.5.5/dns-query,https://1.12.12.12/dns-query
+hijack-dns = *:53
+sni-sniffing = true
+disable-stun = true
+dns-reject-mode = LoopbackIP
+domain-reject-mode = DNS
+udp-fallback-mode = REJECT
+wifi-access-http-port = 7222
+wifi-access-socks5-port = 7221
+allow-wifi-access = true
+interface-mode = auto
+test-timeout = 5
+disconnect-on-policy-change = false
+internet-test-url = http://connectivitycheck.platform.hicloud.com/generate_204
+proxy-test-url = http://www.gstatic.com/generate_204
+resource-parser = https://raw.githubusercontent.com/sub-store-org/Sub-Store/release/sub-store-parser.loon.min.js
+geoip-url = https://geodata.kelee.one/Country-Masaiki.mmdb
+ipasn-url = https://geodata.kelee.one/GeoLite2-ASN-P3TERX.mmdb
+skip-proxy = 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,localhost,*.local,e.crashlytics.com
+bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,255.255.255.255/32
+
+[Proxy]
+
+[Remote Proxy]
+悦通 = https://sso.yuetoto.com/api/v2/avatar/df8953c4bc759e31276c83649a9380eb,parser-enabled = true,udp=true,block-quic=true,fast-open=default,vmess-aead=default,skip-cert-verify=true,enabled=true,flexible-sni=false,img-url=https://raw.githubusercontent.com/xzjun/RC/refs/heads/main/yuetong.ico
+良心云 = http://192.168.100.1:3001/vP6o9zN2vX7yN9mTo6qC/download/%E8%89%AF%E5%BF%83%E4%BA%91?target=Loon,udp=true,block-quic=true,fast-open=default,vmess-aead=true,skip-cert-verify=true,enabled=true,flexible-sni=false,img-url=https://raw.githubusercontent.com/xzjun/RC/refs/heads/main/liangxinyun.jpg
+
+[Remote Filter]
+香港节点 = NameRegex, FilterKey = "^(?=.*((?i)🇭🇰|香港|(\b(HK|HKG|Hong)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+台湾节点 = NameRegex, FilterKey = "^(?=.*((?i)🇹🇼|台湾|(\b(TW|TWN|Tai|Taiwan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+日本节点 = NameRegex, FilterKey = "^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|JPN|Japan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+韩国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇰🇷|韩国|韓|首尔|(\b(KR|KOR|Korea)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+新国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇸🇬|新加坡|狮|(\b(SG|SGP|Singapore)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+美国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(\b(US|USA|United States)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+欧洲节点 = NameRegex, FilterKey = "^(?=.*((?i)奥地利|奥地利共和国|比利时|保加利亚|克罗地亚|塞浦路斯|捷克|丹麦|爱沙尼亚|芬兰|法国|德国|希腊|匈牙利|爱尔兰|意大利|拉脱维亚|立陶宛|卢森堡|荷兰|波兰|葡萄牙|罗马尼亚|斯洛伐克|斯洛文尼亚|西班牙|瑞典|英国|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|🇬🇧|(\b(CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|GB|UK|LHR|LGW)\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+其他节点 = NameRegex, FilterKey = "^(?=.*(.))(?!.*((?i)DIRECT|香港|台湾|日本|新加坡|韩国|美国|奥地利|奥地利共和国|比利时|保加利亚|克罗地亚|塞浦路斯|捷克|丹麦|爱沙尼亚|芬兰|法国|德国|希腊|匈牙利|爱尔兰|意大利|拉脱维亚|立陶宛|卢森堡|荷兰|波兰|葡萄牙|罗马尼亚|斯洛伐克|斯洛文尼亚|西班牙|瑞典|英国|🇭🇰|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇺🇸|🇬🇧|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|(\b(HK|HKG|TW|TPE|TSA|KHH|SG|SGP|SIN|XSP|JP|JPN|NRT|HND|KIX|CTS|FUK|KR|KOR|ICN|GMP|PUS|US|USA|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|GB|UK|LHR|LGW|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU)\b)|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
+游戏节点 = NameRegex, FilterKey = "^(?=.*((?i)游戏|🎮|(\b(GAME)(\d+)?\b)))(?!.*((?i)回国|校园)).*$"
+全球节点 = NameRegex, FilterKey = "^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
+
+[Proxy Group]
+# --------------------------------
+# 场景策略（连接 RedMi_5G 时自动切 DIRECT 交给软路由）
+香港手动场景 = ssid,default=香港手动策略,cellular=香港手动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+台湾手动场景 = ssid,default=台湾手动策略,cellular=台湾手动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+日本手动场景 = ssid,default=日本手动策略,cellular=日本手动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+韩国手动场景 = ssid,default=韩国手动策略,cellular=韩国手动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+新国手动场景 = ssid,default=新国手动策略,cellular=新国手动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+美国手动场景 = ssid,default=美国手动策略,cellular=美国手动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+欧洲手动场景 = ssid,default=欧洲手动策略,cellular=欧洲手动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+其他手动场景 = ssid,default=其他手动策略,cellular=其他手动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+游戏手动场景 = ssid,default=游戏手动策略,cellular=游戏手动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+全球手动场景 = ssid,default=全球手动策略,cellular=全球手动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+香港自动场景 = ssid,default=香港自动策略,cellular=香港自动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+台湾自动场景 = ssid,default=台湾自动策略,cellular=台湾自动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+日本自动场景 = ssid,default=日本自动策略,cellular=日本自动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+韩国自动场景 = ssid,default=韩国自动策略,cellular=韩国自动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+新国自动场景 = ssid,default=新国自动策略,cellular=新国自动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+美国自动场景 = ssid,default=美国自动策略,cellular=美国自动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+欧洲自动场景 = ssid,default=欧洲自动策略,cellular=欧洲自动策略,"RedMi_5G"=DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+# --------------------------------
+# 细分服务策略（仅嵌套场景组和 DIRECT，确保在家同样不双重代理）
+GitHub = select,新国自动场景,美国自动场景,香港自动场景,台湾自动场景,日本自动场景,韩国自动场景,欧洲自动场景,香港手动场景,台湾手动场景,日本手动场景,韩国手动场景,新国手动场景,美国手动场景,欧洲手动场景,其他手动场景,DIRECT,img-url = https://github.com/Seven1echo/Yaml/raw/main/icons/GitHub.png
+OneDrive = select,DIRECT,新国自动场景,美国自动场景,香港自动场景,台湾自动场景,日本自动场景,韩国自动场景,欧洲自动场景,香港手动场景,台湾手动场景,日本手动场景,韩国手动场景,新国手动场景,美国手动场景,欧洲手动场景,其他手动场景,img-url = https://github.com/Seven1echo/Yaml/raw/main/icons/OneDrive.png
+Microsoft = select,DIRECT,新国自动场景,美国自动场景,香港自动场景,台湾自动场景,日本自动场景,韩国自动场景,欧洲自动场景,香港手动场景,台湾手动场景,日本手动场景,韩国手动场景,新国手动场景,美国手动场景,欧洲手动场景,其他手动场景,img-url = https://github.com/Seven1echo/Yaml/raw/main/icons/Microsoft.png
+Steam = select,新国自动场景,香港自动场景,台湾自动场景,日本自动场景,韩国自动场景,美国自动场景,欧洲自动场景,香港手动场景,台湾手动场景,日本手动场景,韩国手动场景,新国手动场景,美国手动场景,欧洲手动场景,其他手动场景,DIRECT,img-url = https://github.com/Seven1echo/Yaml/raw/main/icons/Steam.png
+Disney = select,新国自动场景,香港自动场景,台湾自动场景,日本自动场景,韩国自动场景,美国自动场景,欧洲自动场景,香港手动场景,台湾手动场景,日本手动场景,韩国手动场景,新国手动场景,美国手动场景,欧洲手动场景,其他手动场景,DIRECT,img-url = https://github.com/Seven1echo/Yaml/raw/main/icons/Disney.png
+Spotify = select,新国自动场景,美国自动场景,香港自动场景,台湾自动场景,日本自动场景,韩国自动场景,欧洲自动场景,香港手动场景,台湾手动场景,日本手动场景,韩国手动场景,新国手动场景,美国手动场景,欧洲手动场景,其他手动场景,DIRECT,img-url = https://github.com/Seven1echo/Yaml/raw/main/icons/Spotify.png
+PayPal = select,美国自动场景,新国自动场景,香港自动场景,台湾自动场景,日本自动场景,韩国自动场景,欧洲自动场景,香港手动场景,台湾手动场景,日本手动场景,韩国手动场景,新国手动场景,美国手动场景,欧洲手动场景,其他手动场景,DIRECT,img-url = https://github.com/Seven1echo/Yaml/raw/main/icons/PayPal.png
+# --------------------------------
+# 地区策略
+香港手动策略 = select,香港节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png
+台湾手动策略 = select,台湾节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
+日本手动策略 = select,日本节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
+韩国手动策略 = select,韩国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/KR.png
+新国手动策略 = select,新国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
+美国手动策略 = select,美国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
+欧洲手动策略 = select,欧洲节点,img-url = https://github.com/Seven1echo/Yaml/raw/main/icons/EU.png
+其他手动策略 = select,其他节点,img-url = https://github.com/Seven1echo/Yaml/raw/main/icons/OT.png
+游戏手动策略 = select,游戏节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/GAME.png
+全球手动策略 = select,全球节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+香港自动策略 = url-test,香港节点,interval = 60,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png
+台湾自动策略 = url-test,台湾节点,interval = 60,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
+日本自动策略 = url-test,日本节点,interval = 60,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
+韩国自动策略 = url-test,韩国节点,interval = 60,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/KR.png
+新国自动策略 = url-test,新国节点,interval = 60,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
+美国自动策略 = url-test,美国节点,interval = 60,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
+欧洲自动策略 = url-test,欧洲节点,interval = 60,tolerance = 50,img-url = https://github.com/Seven1echo/Yaml/raw/main/icons/EU.png
+# --------------------------------
+# 兜底策略后备
+兜底后备策略 = select,香港自动场景,台湾自动场景,日本自动场景,韩国自动场景,新国自动场景,美国自动场景,欧洲自动场景,其他手动场景,img-url = https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/fallback.png
+
+[Rule]
+DOMAIN,cdn.qd.je,香港自动场景
+# 仅对纯 IP 连接生效，域名请求跳过不触发本地 DNS
+IP-CIDR,28.0.0.1/8,DIRECT,no-resolve
+IP-CIDR,198.18.0.0/15,DIRECT,no-resolve
+IP-CIDR6,fc00::/18,DIRECT,no-resolve
+GEOIP,CN,DIRECT,no-resolve
+FINAL,兜底后备策略
+
+[Remote Rule]
+https://raw.githubusercontent.com/xzjun/RC/refs/heads/main/Jensen_Direct.list, policy=DIRECT, tag=个人直连, enabled=true
+https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/apple-intelligence.list, policy=美国自动场景, tag=Apple-intelligence, enabled=true
+https://rule.kelee.one/Loon/Apple.lsr, policy=DIRECT, tag=Apple.lsr, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/SteamCN/SteamCN.list, policy=DIRECT, tag=Steam国服, enabled=true
+https://rule.kelee.one/Loon/GitHub.lsr, policy=GitHub, tag=GitHub, enabled=true
+https://rule.kelee.one/Loon/OneDrive.lsr, policy=OneDrive, tag=OneDrive, enabled=true
+https://rule.kelee.one/Loon/Microsoft.lsr, policy=Microsoft, tag=Microsoft, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Steam/Steam.list, policy=Steam, tag=Steam, enabled=true
+https://rule.kelee.one/Loon/Disney.lsr, policy=Disney, tag=Disney, enabled=true
+https://rule.kelee.one/Loon/Spotify.lsr, policy=Spotify, tag=Spotify, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/PayPal/PayPal.list, policy=PayPal, tag=PayPal, enabled=true
+https://rule.kelee.one/Loon/Whatsapp.lsr, policy=新国自动场景, tag=Whatsapp.lsr, enabled=true
+https://rule.kelee.one/Loon/Twitter.lsr, policy=新国自动场景, tag=Twitter.lsr, enabled=true
+https://rule.kelee.one/Loon/HamiVideo.lsr, policy=台湾自动场景, tag=HamiVideo.lsr, enabled=true
+https://rule.kelee.one/Loon/myTVSUPER.lsr, policy=香港自动场景, tag=myTVSUPER.lsr, enabled=true
+https://rule.kelee.one/Loon/YouTubeMusic.lsr, policy=新国自动场景, tag=YouTubeMusic.lsr, enabled=true
+https://rule.kelee.one/Loon/YouTube.lsr, policy=新国自动场景, tag=YouTube.lsr, enabled=true
+https://rule.kelee.one/Loon/Google.lsr, policy=新国自动场景, tag=Google.lsr, enabled=true
+https://rule.kelee.one/Loon/TelegramUS.lsr, policy=美国自动场景, tag=TelegramUS.lsr, enabled=true
+https://rule.kelee.one/Loon/TelegramSG.lsr, policy=新国自动场景, tag=TelegramSG.lsr, enabled=true
+https://rule.kelee.one/Loon/TelegramNL.lsr, policy=新国自动场景, tag=TelegramNL.lsr, enabled=true
+https://rule.kelee.one/Loon/Telegram.lsr, policy=新国自动场景, tag=Telegram.lsr, enabled=true
+https://kelee.one/Tool/Loon/Lsr/TikTok.lsr, policy=新国手动场景, tag=TikTok, enabled=true
+https://kelee.one/Tool/Loon/Lsr/AI.lsr, policy=美国手动场景, tag=AI, enabled=true
+https://kelee.one/Tool/Loon/Lsr/SpeedtestInternational.lsr, policy=全球手动场景, tag=Speedtest Intl, enabled=true
+https://rule.kelee.one/Loon/Netflix.lsr, policy=新国手动场景, tag=Netflix, enabled=true
+https://raw.githubusercontent.com/xzjun/RC/refs/heads/main/ProxyLite_HK.list, policy=香港手动场景, tag=HK, enabled=true
+https://raw.githubusercontent.com/xzjun/RC/refs/heads/main/ProxyLite_TW.list, policy=台湾自动场景, tag=TW, enabled=true
+https://raw.githubusercontent.com/xzjun/RC/refs/heads/main/ProxyLite_SG.list, policy=新国自动场景, tag=SG, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Global/Global_Domain.list, policy=兜底后备策略, tag=Global-Domain, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Global/Global.list, policy=兜底后备策略, tag=Global, enabled=true
+https://raw.githubusercontent.com/xzjun/rules/refs/heads/main/list/Seven1_Direct_Domain.list, policy=DIRECT, tag=Seven1直连补充, enabled=true
+https://raw.githubusercontent.com/xzjun/rules/refs/heads/main/list/Seven1_Bypass_China.list, policy=DIRECT, tag=Seven1大陆IP, enabled=true
+https://kelee.one/Tool/Loon/Lsr/LAN_SPLITTER.lsr, policy=DIRECT, tag=LAN, enabled=true
+https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGION, enabled=true
+
+[Host]
+ssid:RedMi_5G = server:192.168.100.1
+# 如禁用 Google.lpx，可取消下方注释
+# services.googleapis.cn = services.googleapis.com
+
+[Rewrite]
+
+[Script]
+
+[Plugin]
+https://kelee.one/Tool/Loon/Lpx/FleaMarket_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Taobao_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/JD_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Amap_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/YouTube_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Google.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/12306_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Loon-parser.plugin, enabled=true
+https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Plugins/YouTube.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/AppleWeatherEnhancer.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx, pin=true, enabled=true
+https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx, pin=true, enabled=true
+https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/BoxJs.lpx, policy=兜底后备策略, enabled=false
+https://kelee.one/Tool/Loon/Lpx/Sub-Store.lpx, policy=兜底后备策略, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx, policy=兜底后备策略, enabled=true
+
+[Mitm]
+ca-passphrase = J6M92F0T
+ca-p12 = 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
+hostname =
+skip-server-cert-verify = false
